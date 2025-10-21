@@ -1,0 +1,59 @@
+# Переменные окружения для Vercel
+# Скопируйте и вставьте в Vercel Dashboard → Settings → Environment Variables
+
+# ==================== ОБЯЗАТЕЛЬНЫЕ ====================
+
+# 1. OpenAI API Key
+# Где получить: https://platform.openai.com/api-keys
+OPENAI_API_KEY=sk-proj-ваш_ключ_здесь
+
+# 2. Stripe Secret Key (Test mode для начала)
+# Где получить: https://dashboard.stripe.com/apikeys
+STRIPE_SECRET_KEY=sk_test_ваш_тестовый_ключ_здесь
+
+# 3. Stripe Price ID (ID продукта Pro Plan)
+# Где получить: Stripe Dashboard → Products → создайте продукт
+STRIPE_PRICE_ID=price_ваш_price_id_здесь
+
+# 4. Firebase Service Account Key (вставьте весь JSON как одну строку)
+# Где получить: Firebase Console → Project Settings → Service Accounts → Generate new private key
+FIREBASE_SERVICE_ACCOUNT_KEY={"type":"service_account","project_id":"ваш-проект","private_key_id":"...","private_key":"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n","client_email":"...","client_id":"...","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_x509_cert_url":"..."}
+
+# 5. Next.js Base URL (обновите после первого деплоя)
+# Пример: https://ваш-проект.vercel.app
+NEXT_PUBLIC_BASE_URL=https://ваш-проект.vercel.app
+
+# 6. Stripe Webhook Secret (получите после настройки webhook)
+# Где получить: Stripe Dashboard → Webhooks → добавьте endpoint → скопируйте signing secret
+STRIPE_WEBHOOK_SECRET=whsec_ваш_webhook_secret_здесь
+
+# ==================== ИНСТРУКЦИЯ ====================
+
+# Порядок действий:
+
+# 1. Добавьте переменные 1-5 в Vercel (переменную 6 оставьте пустой)
+# 2. Сделайте Deploy
+# 3. Получите URL: https://ваш-проект.vercel.app
+# 4. Обновите NEXT_PUBLIC_BASE_URL на реальный URL
+# 5. Настройте Stripe Webhook:
+#    - URL: https://ваш-проект.vercel.app/api/webhooks/stripe
+#    - События: checkout.session.completed, customer.subscription.deleted, customer.subscription.updated
+# 6. Скопируйте webhook signing secret и добавьте в STRIPE_WEBHOOK_SECRET
+# 7. Сделайте Redeploy в Vercel
+
+# ==================== ВАЖНО ====================
+
+# ⚠️ НЕ КОММИТЬТЕ этот файл с реальными ключами!
+# ⚠️ Для production используйте Live mode ключи Stripe (sk_live_...)
+# ⚠️ FIREBASE_SERVICE_ACCOUNT_KEY должен быть одной строкой без переносов
+# ⚠️ После каждого изменения переменных делайте Redeploy
+
+# ==================== ТЕСТОВЫЕ ДАННЫЕ ====================
+
+# Stripe тестовая карта:
+# Номер: 4242 4242 4242 4242
+# Дата: любая будущая дата (например, 12/25)
+# CVC: любые 3 цифры (например, 123)
+# ZIP: любой (например, 12345)
+
+

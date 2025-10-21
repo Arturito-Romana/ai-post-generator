@@ -1,0 +1,21 @@
+# Скопируйте этот файл в .env.local и добавьте свои ключи
+
+# ===== OpenAI =====
+# Получите ключ на https://platform.openai.com/api-keys
+OPENAI_API_KEY=your_openai_api_key_here
+
+# ===== Stripe =====
+# Получите ключи на https://dashboard.stripe.com/apikeys
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key_here
+STRIPE_PRICE_ID=price_your_price_id_here
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret_here
+
+# ===== Firebase Admin SDK =====
+# Скачайте JSON файл с https://console.firebase.google.com/project/_/settings/serviceaccounts/adminsdk
+# Вставьте содержимое файла как одну строку (escaped JSON)
+FIREBASE_SERVICE_ACCOUNT_KEY={"type":"service_account","project_id":"your-project-id"...}
+
+# ===== Next.js =====
+# URL вашего приложения (для production используйте свой домен)
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+
